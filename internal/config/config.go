@@ -33,7 +33,7 @@ func LoadConfig() (*Config, error) {
     if apiKey == "" {
         return nil, fmt.Errorf("API key not set")
     }
-	
+
 	baseURL := os.Getenv("TINYCLAW_BASE_URL")
 	if baseURL == "" {
 		return nil, fmt.Errorf("base URL not set")
@@ -44,7 +44,7 @@ func LoadConfig() (*Config, error) {
             Type:    "openai",
             APIKey:  apiKey,
             BaseURL: baseURL,
-            Model:   "MiniMax-2.5",
+            Model:   "MiniMax-M2.5",
         },
     }
     return cfg, nil
