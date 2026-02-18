@@ -4,17 +4,14 @@ import (
 	"context"
 
 	"github.com/cloudwego/eino-ext/components/model/openai"
-	"github.com/cloudwego/eino/components/model"
-	"github.com/cloudwego/eino/schema"
+	einoTool "github.com/cloudwego/eino/components/tool"
+	"github.com/cloudwego/eino/compose"
+	"github.com/cloudwego/eino/flow/agent/react"
 	"github.com/ihoooohi/TinyClaw/internal/config"
+	"github.com/ihoooohi/TinyClaw/internal/tool"
 )
 
-type Agent struct {
-	chatModel *openai.ChatModel
-	model     string
-}
-
-func NewAgent() (*Agent, error) {
+func NewAgent() (*react.Agent, error) {
 	ctx := context.Background()
 
 	cfg, err := config.LoadConfig()
@@ -31,20 +28,17 @@ func NewAgent() (*Agent, error) {
 		return nil, err
 	}
 
-	return &Agent{
-		chatModel: chatModel,
-		model:     cfg.Provider.Model,
-	}, nil
-}
-
-//Chat Function
-func (a *Agent) Chat(ctx context.Context, content string) (*schema.StreamReader[*schema.Message], error) {
-	messages := []*schema.Message{
-		{
-			Role:    schema.User,
-			Content: content,
-		},
+	execTool, err := tool.NewExecTool()
+	if err != nil {
+		return nil, err
 	}
 
-	return a.chatModel.Stream(ctx, messages, model.WithModel(a.model))
+	toolsConfig := compose.ToolsNodeConfig{
+		Tools: []einoTool.BaseTool{execTool},
+	}
+
+	return react.NewAgent(ctx, &react.AgentConfig{
+		ToolCallingModel: chatModel,
+		ToolsConfig:      toolsConfig,
+	})
 }
