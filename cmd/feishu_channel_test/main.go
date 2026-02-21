@@ -20,7 +20,7 @@ func main() {
 		fmt.Println("\nUsage:")
 		fmt.Println("  export FEISHU_APP_ID=your_app_id")
 		fmt.Println("  export FEISHU_APP_SECRET=your_app_secret")
-		fmt.Println("  go run ./cmd/feishu_test")
+		fmt.Println("  go run ./cmd/feishu_channel_test")
 		os.Exit(1)
 	}
 
