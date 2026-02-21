@@ -40,6 +40,10 @@ func NewFeishuChannel(config FeishuConfig, handler MessageHandler) *FeishuChanne
 	}
 }
 
+func (c *FeishuChannel) SetHandler(handler MessageHandler) {
+	c.handler = handler
+}
+
 func (c *FeishuChannel) Name() string {
 	return "feishu"
 }
@@ -188,7 +192,7 @@ func (c *FeishuChannel) handleMessageReceive(_ context.Context, event *larkim.P2
 		senderID, chatID, truncate(content, 50))
 
 	if c.handler != nil {
-		c.handler(context.Background(), InboundMessage{
+		go c.handler(context.Background(), InboundMessage{
 			Channel:   c.Name(),
 			SenderID:  senderID,
 			ChatID:    chatID,
