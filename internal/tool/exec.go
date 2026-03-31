@@ -42,7 +42,7 @@ func execCommand(ctx context.Context, input execInput) (string, error) {
 	command := input.Command
 
 	if guardErr := guardCommand(command); guardErr != "" {
-		return "", fmt.Errorf(guardErr)
+		return "", fmt.Errorf("%s", guardErr)
 	}
 
 	//set timeout
